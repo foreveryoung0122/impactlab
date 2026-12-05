@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", "module": "none", "lib": ["ES2020", "DOM"],
+    "strict": true, "outFile": "dist/app.js", "noEmitOnError": true,
+    "removeComments": false
+  },
+  "include": ["src/**/*.ts"]
+}

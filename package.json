@@ -1,0 +1,21 @@
+{
+  "name": "impact-lab",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/develop.cjs build",
+    "dev": "node server.cjs",
+    "start": "node server.cjs",
+    "check": "node scripts/develop.cjs check",
+    "portable": "node scripts/develop.cjs portable",
+    "test": "node scripts/develop.cjs test",
+    "test:install": "playwright install chromium"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "playwright": "1.58.2"
+  }
+}

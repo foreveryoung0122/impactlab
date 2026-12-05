@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMPACT LAB · 打击实验室</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-icon">✳</span><span>IMPACT<span class="brand-light"> / LAB</span><small data-i18n="subtitle">交互式打击实验室</small></span></a>
+      <div class="top-right"><span class="version">PLAYGROUND <b>01</b></span><div class="language" aria-label="Language"><button id="zh" class="active">中文</button><button id="en">EN</button></div></div>
+    </header>
+    <main>
+      <section class="workspace">
+        <div class="section-heading"><h1 data-i18n="title">打击试验场</h1><span class="live"><i></i><span data-i18n="live">实时模拟</span></span></div>
+        <section class="experiments">
+          <div class="mode-tabs"><button id="free-mode" aria-pressed="true">自由调试</button><button id="ab-mode" aria-pressed="false">随机 A/B 对照</button><button id="library-mode" aria-pressed="false">方案数据库</button></div>
+          <div class="intent-controls"><label for="intent-text">描述想要的手感</label><textarea id="intent-text" maxlength="500" rows="2" placeholder="例如：像石头一样、柔软的史莱姆、坚硬强击退、像皮球一样。也可补充：不要震动，形变 20。"></textarea><div class="ab-controls"><button id="generate-intent">按描述生成 A/B</button><button id="clear-intent">清除描述条件</button></div><p id="intent-result" role="status"></p></div>
+          <div id="ab-panel" hidden><p id="ab-description"></p><div class="ab-controls"><button id="save-winner">保存胜出方案</button></div><p id="ab-status" role="status"></p></div>
+          <div id="database-panel" hidden><div class="ab-controls"><button id="export-records">导出 JSON</button><button id="import-records">导入 JSON</button><input id="records-file" type="file" accept=".json" hidden></div><div id="records"></div></div>
+          <p id="lab-status" role="status"></p>
+        </section>
+        <div class="telemetry"><div><span data-i18n="velocity">挥动速度</span><strong id="speed">0<span> px/s</span></strong></div><div><span data-i18n="force">最近冲击</span><strong id="force">—<span> N*</span></strong></div><div><span data-i18n="hits">命中次数</span><strong id="hits">00</strong></div><div class="signal"><span id="state" data-i18n="ready">等待挥动</span><div class="signal-bars" id="signal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="arena" id="arena">
+          <canvas id="game" aria-label="拖动武器攻击怪物"></canvas>
+          <div class="arena-top"><span class="arena-label"><i></i><span data-i18n="arena">试验场 / A-01</span></span><button id="bounds" class="icon-button" data-i18n="bounds">碰撞轮廓</button></div>
+          <div id="contour-tools" class="contour-tools" hidden><span data-i18n="editHint">拖动控制点调整碰撞轮廓</span><div><button id="contour-reset" data-i18n="contourReset">恢复轮廓</button><button id="contour-export" data-i18n="exportContour">导出</button><button id="contour-import" data-i18n="importContour">导入</button><button id="contour-done" data-i18n="done">完成</button></div><small id="contour-status" role="status"></small><input id="contour-file" type="file" accept=".json,application/json" hidden></div>
+          <div class="target-label"><span data-i18n="target">训练目标</span><b id="target-name">大肠杆菌 · 肠</b></div>
+          <div class="hit-badge" id="hit-badge"></div>
+          <div class="arena-bottom"><div class="drag-tip"><span class="mouse-icon">↗</span><div><strong data-i18n="drag">按住并拖动武器，挥向怪物</strong><small data-i18n="dragSub">挥动越快，冲击越强。释放鼠标结束操作。</small></div></div><button id="recenter" class="icon-button" data-i18n="recenter">↺ 归位</button></div>
+          <div id="loading" class="loading" data-i18n="loading">正在装载素材…</div>
+        </div>
+
+        <div id="comparison-controls" hidden><div><button id="test-a">▶ 测试</button><button id="choose-a" aria-label="选择 A">A</button></div><div><button id="test-b">▶ 测试</button><button id="choose-b" aria-label="选择 B">B</button></div></div>
+        <section class="target-library">
+          <div class="weapon-heading"><span class="eyebrow">01 / TARGET LIBRARY · 五脏庙</span><small>Tiny Trouble Temple</small></div>
+          <div id="targets" class="target-grid"></div>
+        </section>
+
+        <div class="weapon-heading"><span class="eyebrow" data-i18n="arsenal">02 / 武器库</span><small data-i18n="keys">快捷键 1 — 4 切换</small></div>
+        <div class="weapon-grid" id="weapons"></div><div class="weapon-pagination"><button id="previous-weapons" aria-label="上一页">←</button><span id="weapon-page">1 / 2</span><button id="next-weapons" aria-label="下一页">→</button></div>
+      </section>
+      <aside class="panel">
+        <div class="panel-title"><span class="eyebrow">03 / TUNING</span><span class="tiny-cross">✧</span></div><h2 data-i18n="panel">打击参数</h2>
+        <div class="preset"><div class="preset-icon">◈</div><div><small data-i18n="current">当前武器</small><strong id="current-weapon"></strong></div><span class="preset-tag" id="weapon-type"></span></div>
+        <div id="sliders" class="sliders"></div>
+        <div class="panel-actions"><button id="recommend" class="primary"><span>✧</span><span data-i18n="recommend">推荐</span><span>↗</span></button><button id="reset" class="reset" data-i18n="reset">重置</button></div>
+        <p class="recommend-note" id="recommend-note" data-i18n="recommendNote">本地智能配方 · 根据武器特性推荐</p>
+        <div class="weapon-stats"><div class="stats-title" data-i18n="profile">武器特性</div><div><span data-i18n="mass">质量</span><b id="mass"></b></div><div><span data-i18n="contact">接触面积</span><b id="contact"></b></div><div><span data-i18n="sharpness">锐利度</span><b id="sharpness"></b></div></div>
+        <div class="target-preset-actions"><button id="save-target">保存预设</button><button id="default-target">恢复默认</button></div>
+      </aside>
+    </main>
+    <footer><span><i></i><span>IMPACT / LAB</span></span><span data-i18n="local">本地运行 · 无需联网 · N* 为模拟冲击单位</span><span>CANVAS 2D <b>/</b> V 1.1</span></footer>
+  </div>
+  <script src="dist/app.js"></script>
+</body>
+</html>
